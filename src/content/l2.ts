@@ -92,11 +92,11 @@ export const L2: Record<string, LessonContent> = {
         tag: 'math',
         prompt: '你手上 7♠6♠，牌面 5♦ 4♣ K♥。你的 8 outs 有什么问题？',
         options: [
-          '没问题，两头顺就是 8 outs',
           '中 8 之后牌面 8-7-6-5-4，任何 9 都比你大，这些 outs 需要折损',
+          '没问题，两头顺就是 8 outs',
           '应该数 12 个 outs',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '这是典型的「不干净 outs」。中了下端顺仍可能是第二好的牌，实战中要把这类 outs 打折，同时警惕对手的加注。',
       },
@@ -153,8 +153,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-02-q1',
         tag: 'math',
         prompt: '底池 80，对手下注 40，你跟注需要的最低胜率是？',
-        options: ['25%', '29%', '33%'],
-        answer: 0,
+        options: ['29%', '33%', '25%'],
+        answer: 2,
         explain:
           'C=40，跟注前底池 P=80+40=120，必要胜率 = 40/160 = 25%。这就是「1/2 池 = 25%」那一行。',
       },
@@ -162,8 +162,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-02-q2',
         tag: 'math',
         prompt: '底池 100，对手全下 200（超池）。必要胜率最接近？',
-        options: ['33%', '40%', '50%'],
-        answer: 1,
+        options: ['40%', '33%', '50%'],
+        answer: 0,
         explain: 'C=200，P=100+200=300，必要胜率 = 200/500 = 40%。',
       },
       {
@@ -172,10 +172,10 @@ export const L2: Record<string, LessonContent> = {
         prompt: '你在河牌有听牌落空的空气牌，算出必要胜率是 25%。该怎么办？',
         options: [
           '跟注，因为 25% 不高',
-          '弃牌，因为空气牌的实际胜率接近 0',
           '加注，把 25% 变成弃牌权益',
+          '弃牌，因为空气牌的实际胜率接近 0',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '底池赔率给的是门槛，不是理由。河牌没有牌力也没有听牌，实际胜率远低于 25%，跟注是纯亏损。加注可以是选项，但那是诈唬决策，判断依据是对手的弃牌频率而不是这个 25%。',
       },
@@ -260,10 +260,10 @@ export const L2: Record<string, LessonContent> = {
         prompt: '为什么说「我 AQ 该不该跟这个全下」是个不完整的问题？',
         options: [
           '因为还要看位置',
-          '因为胜率取决于对手的范围，不看范围就无法计算',
           '因为还要看筹码深度',
+          '因为胜率取决于对手的范围，不看范围就无法计算',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           'AQ 对 {AA,KK,QQ,AK} 约三成，对 {77+,ATs+,AJo+} 接近五成。没有范围这个输入，胜率根本算不出来，也就无法和底池赔率比较。',
       },
@@ -325,8 +325,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-04-q1',
         tag: 'math',
         prompt: '隐含赔率成立的前提，下面哪个不是？',
-        options: ['筹码足够深', '对手中牌后愿意付钱', '你有位置'],
-        answer: 2,
+        options: ['你有位置', '筹码足够深', '对手中牌后愿意付钱'],
+        answer: 0,
         explain:
           '位置会让隐含赔率更容易兑现，但不是必要前提。真正的硬前提是筹码深度和对手的付钱意愿 —— 这两个缺一个，隐含赔率就是空想。',
       },
@@ -335,11 +335,11 @@ export const L2: Record<string, LessonContent> = {
         tag: 'math',
         prompt: '你拿 5♠3♠ 在两张黑桃的牌面上追同花。主要风险是什么？',
         options: [
-          '同花听牌成功率太低',
           '反向隐含赔率：中了同花仍可能是第二大，反而输更多',
+          '同花听牌成功率太低',
           '黑桃已经被用掉太多',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '小同花是反向隐含赔率的教科书案例。中牌之后你会主动把底池打大，而愿意跟你打大底池的对手往往有更大的同花。',
       },
@@ -437,11 +437,11 @@ export const L2: Record<string, LessonContent> = {
         tag: 'math',
         prompt: '跟注 EV = +3bb，加注 EV = +7bb。该怎么做？',
         options: [
-          '跟注，因为它已经是正 EV',
           '加注，因为目标是选 EV 最高的动作',
+          '跟注，因为它已经是正 EV',
           '两者都可以，反正都赚钱',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '正 EV 只是及格线。选了 +3 而放弃 +7，等于每次损失 4bb —— 这叫「赚钱的错误」，是中级玩家最主要的漏洞类型。',
       },
@@ -524,8 +524,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-06-q3',
         tag: 'math',
         prompt: '手上有同花听牌时做 2/3 池的半诈唬，实际需要的弃牌率相比 40% 会？',
-        options: ['更高', '更低', '不变'],
-        answer: 1,
+        options: ['更低', '更高', '不变'],
+        answer: 0,
         explain:
           '被跟注时你还有约三分之一的机会成牌赢下底池，这部分摊牌权益抵消了一部分诈唬成本，所以门槛低于纯诈唬的 40%。',
       },
@@ -601,10 +601,10 @@ export const L2: Record<string, LessonContent> = {
         prompt: '为什么翻牌圈不适合用 MDF 来决定防守？',
         options: [
           '因为翻牌底池太小',
-          '因为翻牌上该不该继续由 equity 和赔率决定，且对手的诈唬大多带听牌，MDF 会虚高',
           '因为 MDF 公式在翻牌不成立',
+          '因为翻牌上该不该继续由 equity 和赔率决定，且对手的诈唬大多带听牌，MDF 会虚高',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           'MDF 的前提是对手能用任意两张诈唬。翻牌上诈唬大多带着听牌和后续权益，按 MDF 防守会让你跟注过多。翻牌该看的是 equity。',
       },
@@ -612,8 +612,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-07-q3',
         tag: 'math',
         prompt: '对手下注越大，你可以弃掉的比例？',
-        options: ['越小', '越大', '不变'],
-        answer: 1,
+        options: ['越大', '越小', '不变'],
+        answer: 0,
         explain:
           'α = B/(P+B)，随 B 增大而增大。大注给了对手更差的诈唬赔率，所以你有权利弃得更多 —— 这和「大注代表强牌」无关，是纯粹的数学。',
       },
@@ -688,8 +688,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-08-q2',
         tag: 'math',
         prompt: '要打薄价值时，尺度应该？',
-        options: ['尽量大，收更多价值', '偏小，否则领先优势会随跟注范围收紧而消失', '和牌力无关'],
-        answer: 1,
+        options: ['偏小，否则领先优势会随跟注范围收紧而消失', '尽量大，收更多价值', '和牌力无关'],
+        answer: 0,
         explain:
           '尺度越大跟注范围越强。薄价值本来只领先一点，用大尺度会把跟注范围压缩到全是更强的牌，直接把正 EV 变成负 EV。',
       },
@@ -698,11 +698,11 @@ export const L2: Record<string, LessonContent> = {
         tag: 'math',
         prompt: '「只有坚果才下注」的玩家有什么问题？',
         options: [
-          '没问题，很稳健',
           '漏掉大量薄价值，且一下注对手就能准确弃牌',
+          '没问题，很稳健',
           '容易被诈唬',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '两重损失：主动放弃了本可赚的薄价值，同时自己的下注变成完全透明的信号，对手可以零成本地正确应对。',
       },
@@ -774,8 +774,8 @@ export const L2: Record<string, LessonContent> = {
         id: 'L2-09-q2',
         tag: 'math',
         prompt: '牌面 K♦ 7♣ 2♥，对手全部 set（KK/77/22）一共几个组合？',
-        options: ['9', '18', '6'],
-        answer: 0,
+        options: ['18', '6', '9'],
+        answer: 2,
         explain:
           '每种对子在牌面出现一张后只剩 3 个组合，三种加起来 9 个。相比之下光是 KQ+KJ+KT 就有 36 个 —— 三条远比感觉中稀少。',
       },
@@ -856,11 +856,11 @@ export const L2: Record<string, LessonContent> = {
         tag: 'mental',
         prompt: '一万手样本能说明什么？',
         options: [
-          '基本能确定胜率',
           '几乎什么都说明不了，置信区间宽达约 ±20bb/100',
+          '基本能确定胜率',
           '能确定是不是输家',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '按标准差 100bb/100 计算，一万手的标准误是 10bb/100，95% 置信区间约 ±19.6bb/100 —— 这个宽度覆盖了从大输家到大赢家的全部范围。要把 3bb/100 的胜率和 0 区分开，大约需要 43 万手。',
       },

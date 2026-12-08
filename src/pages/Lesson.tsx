@@ -11,7 +11,9 @@ import { TURNS, BLOCKERS } from '../data/postflop'
 import { PUSHFOLD } from '../data/pushfold'
 import { RiverSpot, RiverCoTable, RiverBbTable } from '../features/RiverTables'
 import { nashRange, nashShade, NASH_SHADE_LABEL } from '../features/PushFoldDrill'
-import { addMistake, markLesson } from '../lib/storage'
+import { addMistake, markLesson, recordQuizScore, QUIZ_PASS_SCORE } from '../lib/storage'
+import { findChapterOfLesson, neighborUnits } from '../data/chapters'
+import { drillPathFor } from '../data/drills'
 import { navigate } from '../lib/router'
 
 /** 位置范围矩阵：按最早开池位置分层着色，范围外的牌也淡色显示层次 */
@@ -263,21 +265,47 @@ function Quiz({ questions, lessonId }: { questions: Question[]; lessonId: string
   const [done, setDone] = useState(false)
   const q = questions[i]
 
+  function retry() {
+    setI(0)
+    setPicked(null)
+    setOk(0)
+    setDone(false)
+  }
+
   if (done || !q) {
     const score = Math.round((ok / questions.length) * 100)
+    const passed = score >= QUIZ_PASS_SCORE
+    const chapter = findChapterOfLesson(lessonId)?.chapter
+    const { next } = neighborUnits(lessonId)
     return (
       <div class="card">
-        <div class="verdict ok">小测完成 · {score} 分</div>
-        <div class="muted" style="text-align:center">
-          答对 {ok} / {questions.length}
+        <div class={`verdict ${passed ? 'ok' : 'no'}`}>
+          {passed ? `小测通过 · ${score} 分` : `未通过（${ok}/${questions.length}）`}
         </div>
+        <div class="muted" style="text-align:center">
+          {passed
+            ? `答对 ${ok} / ${questions.length}，本课已完成`
+            : `答对 2/3 以上才算完成本课。错题已进错题本，回看正文后再试。`}
+        </div>
+        {!passed && (
+          <div class="btns">
+            <button class="btn primary" onClick={retry}>
+              再试一次
+            </button>
+          </div>
+        )}
         <div class="btns">
-          <button class="btn ghost" onClick={() => navigate('/')}>
-            回到目录
+          <button class="btn ghost" onClick={() => navigate(chapter ? `/level/${chapter.id}` : '/')}>
+            回到本章
           </button>
-          <button class="btn primary" onClick={() => navigate('/drills/rfi')}>
+          <button class={`btn${passed && !next ? ' primary' : ''}`} onClick={() => navigate(drillPathFor(lessonId))}>
             去练习
           </button>
+          {passed && next && (
+            <button class="btn primary" onClick={() => navigate(`/lesson/${next.unit.primary}`)}>
+              下一节
+            </button>
+          )}
         </div>
       </div>
     )
@@ -292,14 +320,16 @@ function Quiz({ questions, lessonId }: { questions: Question[]; lessonId: string
 
   function next() {
     if (i + 1 >= questions.length) {
-      markLesson(lessonId, Math.round((ok / questions.length) * 100))
+      const score = Math.round((ok / questions.length) * 100)
+      // 只有通过才标记完成；没过只记最高分，已完成的课不降级
+      if (score >= QUIZ_PASS_SCORE) markLesson(lessonId, score)
+      else recordQuizScore(lessonId, score)
       setDone(true)
     } else {
       setI(i + 1)
       setPicked(null)
     }
   }
-
   return (
     <div class="card">
       <div class="row">
@@ -340,19 +370,52 @@ function Quiz({ questions, lessonId }: { questions: Question[]; lessonId: string
   )
 }
 
+function Pager({ lessonId }: { lessonId: string }) {
+  const { prev, next } = neighborUnits(lessonId)
+  if (!prev && !next) return null
+  return (
+    <div class="pager">
+      <div>
+        {prev && (
+          <div class="card tap" onClick={() => navigate(`/lesson/${prev.unit.primary}`)}>
+            <div class="muted">‹ 上一节 · {prev.unit.id}</div>
+            <div class="ttl">{prev.unit.title}</div>
+          </div>
+        )}
+      </div>
+      <div style="text-align:right">
+        {next && (
+          <div class="card tap" onClick={() => navigate(`/lesson/${next.unit.primary}`)}>
+            <div class="muted">下一节 · {next.unit.id} ›</div>
+            <div class="ttl">{next.unit.title}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function LessonPage({ id }: { id: string }) {
   const meta = findLesson(id)
   const content = LESSONS[id]
+  const where = findChapterOfLesson(id)
   if (!meta || !content) return <div class="card">这一课的正文还没上线。</div>
 
   return (
     <>
       <div class="topbar">
-        <span class="back" onClick={() => navigate(`/level/${meta.level.id}`)}>
-          ‹ {meta.level.id}
+        <span class="back" onClick={() => navigate(where ? `/level/${where.chapter.id}` : '/')}>
+          ‹ {where ? where.chapter.id : '返回'}
         </span>
         <h1 style="font-size:17px">{meta.lesson.title}</h1>
       </div>
+
+      {where && (
+        <div class="muted" style="margin:-4px 0 8px">
+          {where.chapter.id} {where.chapter.title} · {where.unit.title}
+          {where.isPrimary ? '' : ' · 延伸阅读'}　{id}
+        </div>
+      )}
 
       <div class="lesson">
         <div class="goal">本课目标：{content.goal}</div>
@@ -362,7 +425,8 @@ export function LessonPage({ id }: { id: string }) {
       </div>
 
       <div style="height:20px" />
-      <Quiz questions={content.quiz} lessonId={id} />
+      <Quiz key={id} questions={content.quiz} lessonId={id} />
+      <Pager lessonId={id} />
     </>
   )
 }

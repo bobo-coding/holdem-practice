@@ -1,12 +1,14 @@
 import { useState } from 'preact/hooks'
 import { exportCode, importCode, load, reset, SKILL_LABEL } from '../lib/storage'
 import { TOTAL_LESSONS } from '../data/curriculum'
+import { CORE_LESSON_COUNT, CORE_LESSON_IDS } from '../data/chapters'
 
 export function MePage() {
   const p = load()
   const [code, setCode] = useState('')
   const [msg, setMsg] = useState('')
   const done = Object.values(p.lessons).filter((x) => x.done).length
+  const coreDone = CORE_LESSON_IDS.filter((id) => p.lessons[id]?.done).length
   const drills = Object.values(p.drills)
   const attempts = drills.reduce((n, d) => n + d.attempts, 0)
   const correct = drills.reduce((n, d) => n + d.correct, 0)
@@ -19,7 +21,13 @@ export function MePage() {
 
       <div class="card">
         <div class="row">
-          <span class="muted">已完成课程</span>
+          <span class="muted">核心课程</span>
+          <b>
+            {coreDone} / {CORE_LESSON_COUNT}
+          </b>
+        </div>
+        <div class="row">
+          <span class="muted">全部课程（含附录）</span>
           <b>
             {done} / {TOTAL_LESSONS}
           </b>

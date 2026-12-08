@@ -66,8 +66,8 @@ export const L0: Record<string, LessonContent> = {
         id: 'L0-01-q1',
         tag: 'basics',
         prompt: '翻牌圈（Flop）之后，第一个行动的是谁？',
-        options: ['UTG', 'SB（或还在牌局中最靠前的人）', 'BTN'],
-        answer: 1,
+        options: ['SB（或还在牌局中最靠前的人）', 'UTG', 'BTN'],
+        answer: 0,
         explain:
           '翻后一律从 SB 开始、BTN 结束。只有翻前才是从 UTG 开始 —— 因为盲注已经被迫下过注，要放到最后行动作为补偿。',
       },
@@ -75,8 +75,8 @@ export const L0: Record<string, LessonContent> = {
         id: 'L0-01-q2',
         tag: 'basics',
         prompt: '强制盲注存在的核心原因是什么？',
-        options: ['让弱牌的人有机会翻本', '让底池里先有钱，逼迫牌局推进', '决定谁是庄家'],
-        answer: 1,
+        options: ['让弱牌的人有机会翻本', '决定谁是庄家', '让底池里先有钱，逼迫牌局推进'],
+        answer: 2,
         explain:
           '没有盲注，所有人都可以永远等一手 AA，牌局永远不会推进。盲注制造了一个「不打就要慢慢流血」的压力。',
       },
@@ -85,11 +85,11 @@ export const L0: Record<string, LessonContent> = {
         tag: 'basics',
         prompt: '「我坐下带了 100bb」这句话为什么比「我带了 200 美元」有用？',
         options: [
-          '因为 bb 是国际通用货币单位',
           '因为筹码深度直接决定该用哪套策略',
+          '因为 bb 是国际通用货币单位',
           '因为这样别人算不出你有多少钱',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '100bb 和 20bb 是两套完全不同的打法（见 L1-10）。用 bb 计量，等于直接说出了「我该用哪张策略表」。',
       },
@@ -163,8 +163,8 @@ export const L0: Record<string, LessonContent> = {
         id: 'L0-02-q2',
         tag: 'basics',
         prompt: 'A♥ 2♦ 3♣ 4♠ 5♥ 是不是顺子？',
-        options: ['是，而且是最小的顺子', '不是，A 只能当最大', '是，而且比 6 5 4 3 2 小'],
-        answer: 0,
+        options: ['不是，A 只能当最大', '是，而且比 6 5 4 3 2 小', '是，而且是最小的顺子'],
+        answer: 2,
         explain:
           'A 可以当 1 用，A2345 是合法顺子，叫「轮子」（wheel）。它是最小的顺子，输给 65432。',
       },
@@ -238,8 +238,8 @@ export const L0: Record<string, LessonContent> = {
         id: 'L0-03-q1',
         tag: 'basics',
         prompt: '6-max 桌上，哪个位置翻后最后行动？',
-        options: ['BB', 'CO', 'BTN'],
-        answer: 2,
+        options: ['BB', 'BTN', 'CO'],
+        answer: 1,
         explain: 'BTN 翻后永远最后行动，这是它成为全桌最盈利位置的直接原因。',
       },
       {
@@ -247,11 +247,11 @@ export const L0: Record<string, LessonContent> = {
         tag: 'basics',
         prompt: '位置优势的两个机制是什么？',
         options: [
-          '筹码更深、下注更大',
           '信息不对称、对这条街的结束权',
+          '筹码更深、下注更大',
           '可以看到对手的底牌、可以最后弃牌',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '有位置 = 在对手行动之后决定（信息），且 check 就能直接进入下一张牌（结束权）。与筹码量无关。',
       },
@@ -261,10 +261,10 @@ export const L0: Record<string, LessonContent> = {
         prompt: '为什么 SB 通常比 BB 亏得还多？',
         options: [
           '因为 SB 交的盲注更少，容易冲动',
-          '因为 SB 翻后永远第一个行动，永远无位置',
           '因为 SB 拿到的牌更差',
+          '因为 SB 翻后永远第一个行动，永远无位置',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           'SB 翻前虽然只交半个盲注，但翻后它对所有人都无位置。位置劣势的长期成本远超那半个盲注的便宜。',
       },
@@ -340,8 +340,8 @@ export const L0: Record<string, LessonContent> = {
         id: 'L0-04-q1',
         tag: 'basics',
         prompt: '有人开池加到 3bb，你想再加注。你的动作叫什么？',
-        options: ['2bet', '3bet', 'raise 到 2 倍'],
-        answer: 1,
+        options: ['3bet', '2bet', 'raise 到 2 倍'],
+        answer: 0,
         explain: '大盲是第 1 次，开池是第 2 次，你是第 3 次 —— 所以叫 3bet。',
       },
       {
@@ -359,10 +359,10 @@ export const L0: Record<string, LessonContent> = {
         prompt: '为什么翻后用「底池百分比」而不是 bb 来说尺度？',
         options: [
           '因为翻后筹码变少了',
-          '因为翻后底池每街都在变，只有相对比例才有策略意义',
           '因为这样更容易心算',
+          '因为翻后底池每街都在变，只有相对比例才有策略意义',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '「下 5bb」在底池 8bb 和底池 40bb 时是两件完全不同的事。底池赔率、弃牌率、诈唬频率全都建立在下注占底池的比例上。',
       },
@@ -420,10 +420,10 @@ export const L0: Record<string, LessonContent> = {
         prompt: '为什么说翻牌圈的决策质量最能拉开水平差距？',
         options: [
           '因为翻牌圈底池最大',
-          '因为翻牌一次给出三张公牌，信息增量最大，且决定了后面三街的路线',
           '因为翻牌圈可以弃牌',
+          '因为翻牌一次给出三张公牌，信息增量最大，且决定了后面三街的路线',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '底池最大的是河牌。翻牌的特殊性在于信息增量（五张里的三张）和路线选择权 —— 后面的街都在执行翻牌定下的计划。',
       },
@@ -432,11 +432,11 @@ export const L0: Record<string, LessonContent> = {
         tag: 'basics',
         prompt: '「街数规划」要解决的是什么问题？',
         options: [
-          '避免在河牌把底池打大了却既不能要价值也不能诈唬',
           '决定翻前开多大',
+          '避免在河牌把底池打大了却既不能要价值也不能诈唬',
           '判断对手是不是在诈唬',
         ],
-        answer: 0,
+        answer: 1,
         explain:
           '不做规划的典型下场：翻牌转牌一路下注，河牌拿着中等牌力，价值不敢要、诈唬没道理，只能过牌认输，前两街的投入变成纯损失。',
       },
@@ -519,8 +519,8 @@ export const L0: Record<string, LessonContent> = {
         id: 'L0-06-q1',
         tag: 'basics',
         prompt: '你拿 9♠9♥，公牌 K♦ 9♣ 4♠。你的牌叫什么？',
-        options: ['Trips（明三条）', 'Set（暗三条）', 'Two pair（两对）'],
-        answer: 1,
+        options: ['Set（暗三条）', 'Trips（明三条）', 'Two pair（两对）'],
+        answer: 0,
         explain:
           '手上一对 + 公牌一张 = set，非常隐蔽。如果反过来是你拿 K9、公牌 9 9 4，那才是 trips。',
       },
@@ -530,10 +530,10 @@ export const L0: Record<string, LessonContent> = {
         prompt: 'Equity 35% 的手牌下注，有可能是 +EV 的吗？',
         options: [
           '不可能，胜率不到一半就是亏',
-          '可能，因为对手弃牌带来的弃牌权益也算进 EV',
           '只有在河牌才可能',
+          '可能，因为对手弃牌带来的弃牌权益也算进 EV',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '这正是 equity 和 EV 的区别。半诈唬的全部逻辑就建立在这里：即使摊牌胜率不高，只要对手有足够的弃牌频率，下注就赚钱。',
       },
@@ -542,11 +542,11 @@ export const L0: Record<string, LessonContent> = {
         tag: 'basics',
         prompt: '「极化范围」指的是？',
         options: [
-          '范围里全是强牌',
           '范围由很强的牌和诈唬构成，缺少中间牌力',
+          '范围里全是强牌',
           '范围随机、无法预测',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '极化 = 两极。这种范围通常用大尺度下注，因为它不怕被加注（强牌乐意），也不指望被弱牌跟注（诈唬部分本来就想让人弃牌）。',
       },
@@ -601,11 +601,11 @@ export const L0: Record<string, LessonContent> = {
         tag: 'basics',
         prompt: '锦标赛和现金局最根本的差异是什么？',
         options: [
-          '锦标赛盲注会涨',
           '锦标赛的筹码价值是非线性的，不等于钱',
+          '锦标赛盲注会涨',
           '锦标赛不能补充买入',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '盲注上涨和不能补码都是这条根本差异的表现形式。价值非线性（ICM）才是锦标赛所有特殊策略的源头。',
       },
@@ -628,10 +628,10 @@ export const L0: Record<string, LessonContent> = {
         prompt: '为什么建议新手先学现金局？',
         options: [
           '现金局更容易赢钱',
-          '现金局筹码深度稳定、反馈干净，翻后技术可完全迁移',
           '现金局对手更弱',
+          '现金局筹码深度稳定、反馈干净，翻后技术可完全迁移',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '不是因为更容易赢，而是因为学习环境更干净：变量少、局面可重复、深筹码翻后练得扎实，之后转 MTT 只需补短筹码和 ICM。',
       },
@@ -720,10 +720,10 @@ export const L0: Record<string, LessonContent> = {
         prompt: '河牌 A♦ 落下后，判断该不该下注的核心依据是什么？',
         options: [
           '我的牌力绝对值够不够强',
-          '当我被跟注时，我领先的次数是否多于落后的次数',
           '对手前面两街是不是都在跟注',
+          '当我被跟注时，我领先的次数是否多于落后的次数',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '价值下注的定义就是「被更差的牌跟注」。顶对在这张河牌上仍然是不错的牌，但会跟注它的范围已经普遍比它强了。',
       },

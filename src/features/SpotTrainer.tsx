@@ -3,6 +3,9 @@ import { SPOTS, type Spot } from '../data/spots'
 import { Cards } from './Cards'
 import { addMistake, recordDrill } from '../lib/storage'
 
+/** spots.ts 里的 level 是原级别号，显示时换成章节编号 */
+const SPOT_CHAPTER: Record<string, string> = { L3: 'C4 翻牌', L4: 'C5 转河', L8: '附录 · 深筹码' }
+
 const DRILL_ID = 'spot'
 
 function pickSpot(exclude?: string): Spot {
@@ -39,7 +42,7 @@ export function SpotTrainer() {
     <div>
       <div class="card">
         <div class="row">
-          <span class="tag">{spot.level}</span>
+          <span class="tag">{SPOT_CHAPTER[spot.level] ?? spot.level}</span>
           <span class="muted" style="font-size:13px">
             {spot.format ?? '6-max · 0.5/1 · 100bb'}
           </span>
@@ -117,7 +120,7 @@ export function SpotTrainer() {
 
       <div class="card">
         <div class="muted">
-          共 {SPOTS.length} 个局面，覆盖 L3–L4 翻后与 L8 深筹码的核心概念。解析里引用的范围数据均来自实际模拟。
+          共 {SPOTS.length} 个局面，覆盖 C4–C5 翻牌/转河与附录 A/B 深筹码的核心概念。解析里引用的范围数据均来自实际模拟。
         </div>
       </div>
     </div>

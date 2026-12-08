@@ -8,6 +8,16 @@
  */
 import { LESSONS } from '../src/content/lessons'
 import { LEVELS } from '../src/data/curriculum'
+import {
+  CHAPTERS,
+  CORE_CHAPTERS,
+  APPENDIX_CHAPTERS,
+  CORE_LESSON_COUNT,
+  lessonsOfUnit,
+  findChapterOfLesson,
+  flatUnitOrder,
+} from '../src/data/chapters'
+import { CATALOG, LESSON_DRILL } from '../src/data/drills'
 import { SPOTS } from '../src/data/spots'
 import { READ_SPOTS } from '../src/data/readspots'
 import { FLOPS } from '../src/data/flops'
@@ -211,6 +221,65 @@ section('课程内容')
     `${Object.keys(LESSONS).length} 课 / ${qids.size} 题　` +
       done.filter((d) => d.n > 0).map((d) => `${d.id} ${d.n}/${d.total}`).join('  '),
   )
+}
+
+// ---------------------------------------------------------------- 章节结构
+
+section('章节结构')
+{
+  const lessonIds = LEVELS.flatMap((l) => l.lessons.map((x) => x.id))
+  const known = new Set(lessonIds)
+  const seen = new Map<string, string>()
+  for (const c of CHAPTERS)
+    for (const u of c.units) {
+      for (const id of lessonsOfUnit(u)) {
+        if (!known.has(id)) fail(`${u.id} 引用了不存在的课 ${id}`)
+        if (seen.has(id)) fail(`${id} 重复出现在 ${seen.get(id)} 和 ${u.id}`)
+        seen.set(id, u.id)
+      }
+      if (!LESSONS[u.primary]) fail(`${u.id} 的主线课 ${u.primary} 没有正文`)
+      if (c.track === 'appendix' && u.merged.length) fail(`附录单元 ${u.id} 不应有并入课`)
+      if (!u.id.startsWith(`${c.id}-`)) fail(`单元 ${u.id} 不在章 ${c.id} 的编号下`)
+    }
+  for (const id of lessonIds) if (!seen.has(id)) fail(`${id} 没有出现在任何章节单元里`)
+  for (const id of lessonIds) if (!findChapterOfLesson(id)) fail(`findChapterOfLesson(${id}) 查不到`)
+  const chIds = CHAPTERS.map((c) => c.id)
+  if (new Set(chIds).size !== chIds.length) fail('章 id 重复')
+  const coreUnits = CORE_CHAPTERS.reduce((n, c) => n + c.units.length, 0)
+  if (CORE_CHAPTERS.length !== 7) fail(`核心章应为 7 章，实际 ${CORE_CHAPTERS.length}`)
+  if (coreUnits !== 28) fail(`核心单元应为 28 个，实际 ${coreUnits}`)
+  if (APPENDIX_CHAPTERS.length !== 5) fail(`附录应为 5 章，实际 ${APPENDIX_CHAPTERS.length}`)
+  if (flatUnitOrder().length !== CHAPTERS.reduce((n, c) => n + c.units.length, 0)) fail('flatUnitOrder 单元数不符')
+  const appendixCount = lessonIds.length - CORE_LESSON_COUNT
+  ok(
+    `${lessonIds.length} 课，核心 ${CORE_LESSON_COUNT} / 附录 ${appendixCount}；` +
+      `核心 ${CORE_CHAPTERS.length} 章 ${coreUnits} 单元，附录 ${APPENDIX_CHAPTERS.length} 章`,
+  )
+
+  // 答案位置分布：避免「正确答案总在 B」这种可被猜中的规律
+  const dist = (answers: { answer: number; options: string[] }[], label: string, max: number) => {
+    const n = Math.max(...answers.map((q) => q.options.length))
+    const count = Array.from({ length: n }, () => 0)
+    for (const q of answers) count[q.answer]!++
+    const pct = count.map((c) => (c / answers.length) * 100)
+    const text = pct.map((p, i) => `${i}: ${Math.round(p)}%`).join(' / ')
+    if (pct.some((p) => p > max)) fail(`${label}答案位置过于集中（>${max}%）：${text}`)
+    else ok(`${label} ${answers.length} 题答案位置 ${text}`)
+  }
+  dist(
+    Object.values(LESSONS).flatMap((c) => c.quiz),
+    '课程小测',
+    45,
+  )
+  dist(SPOTS, 'Spot 题库', 60)
+
+  // 课 → 练习映射里的练习 id 必须存在
+  const drillIds = new Set(CATALOG.map((d) => d.id))
+  for (const [lesson, d] of Object.entries(LESSON_DRILL)) {
+    if (!known.has(lesson)) fail(`LESSON_DRILL 引用了不存在的课 ${lesson}`)
+    if (!drillIds.has(d)) fail(`${lesson} 的练习 ${d} 不在练习目录里`)
+  }
+  ok(`课程练习映射 ${Object.keys(LESSON_DRILL).length} 课，全部指向已有练习（其余回退到练习目录）`)
 }
 
 // ---------------------------------------------------------------- Spot

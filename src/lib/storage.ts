@@ -133,9 +133,23 @@ export function addMistake(m: Omit<Mistake, 'at' | 'due'>) {
   })
 }
 
+/** 小测通过：置 done，分数取历史最高 */
 export function markLesson(id: string, score?: number) {
   update((p) => {
-    p.lessons[id] = { done: true, score, at: Date.now() }
+    const prev = p.lessons[id]?.score
+    const best = score === undefined ? prev : Math.max(score, prev ?? 0)
+    p.lessons[id] = { done: true, score: best, at: Date.now() }
+  })
+}
+
+/** 小测及格线：正确率 ≥ 2/3（四舍五入后 ≥ 67 分） */
+export const QUIZ_PASS_SCORE = 67
+
+/** 小测未通过：只记录历史最高分，不置 done；已完成的课保持完成 */
+export function recordQuizScore(id: string, score: number) {
+  update((p) => {
+    const prev = p.lessons[id]
+    p.lessons[id] = { done: !!prev?.done, score: Math.max(score, prev?.score ?? 0), at: Date.now() }
   })
 }
 

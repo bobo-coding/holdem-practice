@@ -83,8 +83,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-01-q3',
         tag: 'preflop',
         prompt: '「同花」这个属性大约提升多少胜率？',
-        options: ['约 2–3 个百分点', '约 10 个百分点', '约 20 个百分点'],
-        answer: 0,
+        options: ['约 10 个百分点', '约 20 个百分点', '约 2–3 个百分点'],
+        answer: 2,
         explain:
           '只有 2–3 个百分点。同花牌真正的价值在翻后可玩性 —— 听牌多、能半诈唬、路线更宽，而不在这几个点的胜率。',
       },
@@ -147,8 +147,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-02-q1',
         tag: 'preflop',
         prompt: 'QJs 在矩阵的哪个位置？',
-        options: ['对角线上', '右上三角', '左下三角'],
-        answer: 1,
+        options: ['对角线上', '左下三角', '右上三角'],
+        answer: 2,
         explain: '同花手牌在右上三角。左下三角是不同花（QJo），对角线只放对子。',
       },
       {
@@ -163,8 +163,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-02-q3',
         tag: 'preflop',
         prompt: '发到 AA 和发到 AKo，哪个更常见？常见多少倍？',
-        options: ['一样常见', 'AKo 常见 2 倍', 'AKo 常见 2 倍以上'],
-        answer: 1,
+        options: ['一样常见', 'AKo 常见 2 倍以上', 'AKo 常见 2 倍'],
+        answer: 2,
         explain: 'AA 有 6 个组合，AKo 有 12 个，正好 2 倍。选「2 倍以上」是错的 —— 精确就是 2 倍。',
       },
     ],
@@ -211,8 +211,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-03-q1',
         tag: 'preflop',
         prompt: 'UTG 拿到 KJo，按本表该怎么做？',
-        options: ['加注', '弃牌', 'limp'],
-        answer: 1,
+        options: ['加注', 'limp', '弃牌'],
+        answer: 2,
         explain: 'UTG 的不同花手只到 ATo+ 和 KQo。KJo 在 UTG 是弃牌，但到 HJ 就进入开池范围了。',
       },
       {
@@ -220,11 +220,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '位置带来优势的最根本原因是什么？',
         options: [
-          '后位的人筹码通常更深',
           '翻后每条街都能在对手行动之后再决定',
+          '后位的人筹码通常更深',
           '后位可以下更大的注',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '是行动顺序带来的信息不对称，以及对「这条街是否结束」的控制权。与筹码深度和下注尺度无关。',
       },
@@ -234,10 +234,10 @@ export const L1: Record<string, LessonContent> = {
         prompt: '同样是 76s，在 UTG 和 BTN 的处理差异说明了什么？',
         options: [
           '76s 的绝对牌力会随位置变化',
-          '76s 牌力不变，但可实现的期望值随位置变化',
           '76s 只适合短筹码',
+          '76s 牌力不变，但可实现的期望值随位置变化',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '牌力是固定的，变的是「权益实现」（equity realization）—— 有位置时你更能把手上的胜率兑现成筹码。这是位置价值的标准表述。',
       },
@@ -300,11 +300,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '为什么无位置时，跟注常常不是一个好选项？',
         options: [
-          '因为无位置时底池赔率更差',
           '因为你既放弃了主动权，又要在之后每条街先说话',
+          '因为无位置时底池赔率更差',
           '因为无位置时不能诈唬',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '跟注放弃了翻前主动权，而位置劣势又让你在翻后每条街都先暴露信息。两个劣势叠加，所以无位置时选择通常收敛到 3bet 或弃牌。',
       },
@@ -312,8 +312,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-04-q2',
         tag: 'preflop',
         prompt: '拿 JJ 面对 UTG 开池，无位置。通常最差的选择是？',
-        options: ['3bet', '跟注', '弃牌'],
-        answer: 0,
+        options: ['跟注', '3bet', '弃牌'],
+        answer: 1,
         explain:
           '3bet 会让 UTG 用 QQ+/AK 继续，用更弱的牌弃牌 —— 你把弱牌赶跑、把强牌留下，正好打反。JJ 属于典型的「不上不下」，更适合跟注控制底池。',
       },
@@ -483,11 +483,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '为什么 4bet 诈唬优先选 A5s 这类同花 A？',
         options: [
-          '因为它能中坚果同花',
           '因为手上的 A 大幅减少对手 AA/AK 的组合数，同时落后时还有翻身路线',
+          '因为它能中坚果同花',
           '因为它在翻前胜率足够高',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '阻断是首要原因：拿一张 A，对手的 AA 从 6 组合降到 3 个，AK 从 16 降到 8。翻身能力是次要加分。',
       },
@@ -496,11 +496,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '100bb 深度下，面对 4bet 时跟注为什么通常不好？',
         options: [
-          '因为跟注永远比全下差',
           '因为剩余筹码相对底池太浅，翻后几乎没有操作空间',
+          '因为跟注永远比全下差',
           '因为跟注会暴露牌力',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           'SPR 极低意味着翻后你要么被迫承诺、要么被迫放弃，位置和技术都发挥不出来。深度更深时跟注才重新变成合理选项。',
       },
@@ -584,10 +584,10 @@ export const L1: Record<string, LessonContent> = {
         prompt: '抽水对冷跟注的影响是什么？',
         options: [
           '没什么影响，抽水对所有人一样',
-          '冷跟注制造的中等多人底池抽水比例最高，会吃掉本就微薄的收益',
           '抽水只影响全下的底池',
+          '冷跟注制造的中等多人底池抽水比例最高，会吃掉本就微薄的收益',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '抽水按比例收且封顶，所以中等大小的底池被抽走的比例最高。低级别里这足以把很多边缘冷跟注从微盈利变成亏损。',
       },
@@ -654,11 +654,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '为什么 BB 的实际防守范围比底池赔率算出来的窄？',
         options: [
-          '因为底池赔率的公式不准',
           '因为翻后无位置，无法百分之百兑现理论胜率',
+          '因为底池赔率的公式不准',
           '因为 BB 已经交了盲注，要保守一点',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '公式是对的，但它假设权益 100% 兑现。无位置会让你在不少本可以赢的局面被迫放弃，所以真实门槛更高。',
       },
@@ -668,10 +668,10 @@ export const L1: Record<string, LessonContent> = {
         prompt: '65s 和 K4o 理论胜率接近，为什么 BB 防守时选 65s？',
         options: [
           '因为 65s 能中同花',
-          '因为 65s 翻后可玩性强，权益兑现率高',
           '因为 K4o 容易被踢脚打爆',
+          '因为 65s 翻后可玩性强，权益兑现率高',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '核心是权益兑现。65s 有听牌、有诈唬路线、线路清晰；K4o 中了不敢打、没中只能弃，胜率再高也拿不到手。',
       },
@@ -728,10 +728,10 @@ export const L1: Record<string, LessonContent> = {
         prompt: 'SB 开池为什么建议用比其他位置更大的尺度？',
         options: [
           '因为 SB 已经投了 0.5bb，要拿回来',
-          '因为要压缩 BB 的防守范围，减轻自己的位置劣势',
           '因为 SB 的范围更强',
+          '因为要压缩 BB 的防守范围，减轻自己的位置劣势',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '更大的尺度让 BB 的底池赔率变差，被迫弃掉更多牌。少一些翻后无位置的局面，就是 SB 最实际的止损方式。',
       },
@@ -740,11 +740,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '「强牌加注、弱牌 limp」的问题是什么？',
         options: [
-          '会让底池太小',
           '把牌力完全暴露，对手可以按你的动作精确反制',
+          '会让底池太小',
           '违反规则',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '这是最典型的「动作泄漏牌力」。正确的 limp 体系必须在 limp 范围里也放入强牌，否则它比不 limp 还糟。',
       },
@@ -817,8 +817,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-10-q2',
         tag: 'preflop',
         prompt: '筹码从 100bb 加深到 200bb，哪类牌相对升值？',
-        options: ['AJo、KQo 这类不同花大牌', '76s、55 这类投机牌', 'AA、KK'],
-        answer: 1,
+        options: ['76s、55 这类投机牌', 'AJo、KQo 这类不同花大牌', 'AA、KK'],
+        answer: 0,
         explain:
           '深筹码放大隐含赔率，中坚果类牌能赢到更多。不同花大牌反而因为反向隐含赔率上升而相对贬值 —— 中顶对之后跟你打大底池的通常更强。',
       },
@@ -882,8 +882,8 @@ export const L1: Record<string, LessonContent> = {
         id: 'L1-11-q1',
         tag: 'preflop',
         prompt: '对手开 2.5bb，一人跟注。你在 BTN 想 squeeze，尺度大约多少？',
-        options: ['7.5bb', '10bb', '15bb'],
-        answer: 1,
+        options: ['7.5bb', '15bb', '10bb'],
+        answer: 2,
         explain:
           '基础有位 3bet 约 3 倍开池即 7.5bb，每多一个跟注者加约一个开池尺度，所以约 10bb。',
       },
@@ -892,11 +892,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: 'Squeeze 之所以强力，最关键的原因是？',
         options: [
-          '因为底池已经很大',
           '因为跟注者的范围是封顶的，很难继续',
+          '因为底池已经很大',
           '因为可以吓退开池者',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '底池大是收益放大器，但根本原因是跟注者范围封顶 —— 他手上几乎不可能有强到能反击的牌，这才让高频挤压成为可能。',
       },
@@ -905,11 +905,11 @@ export const L1: Record<string, LessonContent> = {
         tag: 'preflop',
         prompt: '跟注者是个从不弃牌的松被动玩家，你该怎么调整 squeeze？',
         options: [
-          '照常挤压，他迟早会弃',
           '只用价值范围挤压，去掉诈唬部分',
+          '照常挤压，他迟早会弃',
           '完全不要挤压',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '诈唬的收益来自弃牌率，对手不弃牌，诈唬就归零。但价值挤压反而更赚 —— 他会拿着更差的牌陪你打大底池。',
       },
@@ -985,10 +985,10 @@ export const L1: Record<string, LessonContent> = {
         prompt: '发现自己有多个翻前 leak，正确的做法是？',
         options: [
           '列个清单，全部同时开始改',
-          '选损失最大的一条，专注两周，形成习惯后再改下一条',
           '先改最容易的那条',
+          '选损失最大的一条，专注两周，形成习惯后再改下一条',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '注意力是有限资源。同时改十条通常一条都改不掉，还会打乱原本正确的部分。集中火力、逐条固化，才是有效的学习循环。',
       },
@@ -998,10 +998,10 @@ export const L1: Record<string, LessonContent> = {
         prompt: '「按牌力思考而非范围」为什么被称为其他 leak 的源头？',
         options: [
           '因为它导致玩家高估自己的牌',
-          '因为只要问题问错了，其他修正都只是临时补丁，leak 会反复出现',
           '因为它让人不敢诈唬',
+          '因为只要问题问错了，其他修正都只是临时补丁，leak 会反复出现',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '「我这手够不够强」和「在这张牌面上谁的范围更好」是两个不同的问题。前者永远推不出正确的频率和尺度，所以按它做的修正都只是个案补丁。',
       },

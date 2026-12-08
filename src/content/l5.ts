@@ -78,10 +78,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '「他什么牌都可能有」这句话说明了什么？',
         options: [
           '对手很难读',
-          '你还没有开始读牌 —— 任何动作都会排除掉一些牌',
           '应该保守应对',
+          '你还没有开始读牌 —— 任何动作都会排除掉一些牌',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '收得太慢等于没读。如果你说不出这个动作排除了哪些牌，那你就没有在做范围推断，只是在猜。',
       },
@@ -139,8 +139,8 @@ export const L5: Record<string, LessonContent> = {
         id: 'L5-02-q1',
         tag: 'reading',
         prompt: '五步法里最常被跳过、也最关键的一步是？',
-        options: ['写出翻前范围', '数组合', '分档'],
-        answer: 1,
+        options: ['数组合', '写出翻前范围', '分档'],
+        answer: 0,
         explain:
           '数组合把「可能有也可能没有」变成一个可比较的比例。它慢且费力，所以最容易被跳过 —— 但只有它的输出能拿来和底池赔率比较。',
       },
@@ -222,11 +222,11 @@ export const L5: Record<string, LessonContent> = {
         tag: 'reading',
         prompt: '面对一个松弱（鱼）玩家，最重要的调整是？',
         options: [
-          '多诈唬，因为他牌弱',
           '几乎不诈唬，大量价值下注，且尺度可以更大',
+          '多诈唬，因为他牌弱',
           '打得更紧，等强牌',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '松弱玩家的核心特征是不弃牌。不弃牌意味着诈唬归零、价值翻倍。这是最赚钱也最违反直觉的调整之一。',
       },
@@ -248,11 +248,11 @@ export const L5: Record<string, LessonContent> = {
         tag: 'reading',
         prompt: '为什么「他看起来很凶」这个印象经常不准？',
         options: [
-          '因为对手会伪装',
           '因为记忆对戏剧性事件有强烈偏好，你记住的是他诈唬你的那两手',
+          '因为对手会伪装',
           '因为凶不凶要看位置',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '被诈唬的印象比二十次正常弃牌深刻得多。可靠的分类需要统计或刻意的观察记录，不能靠感觉。',
       },
@@ -325,10 +325,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: 'WTSD 明显偏低的对手，最有效的剥削是？',
         options: [
           '加大价值下注',
-          '加大诈唬频率，因为他在后面的街上弃牌过多',
           '避免和他对抗',
+          '加大诈唬频率，因为他在后面的街上弃牌过多',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           'WTSD 低意味着他很少走到摊牌，也就是在转河大量弃牌。这直接对应 MDF 不足，是最容易执行的剥削。',
       },
@@ -338,10 +338,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '统计数据的局限是什么？',
         options: [
           '数据可能造假',
-          '它告诉你频率，但不告诉你选牌 —— 频率正常不代表策略正确',
           '只对线上有效',
+          '它告诉你频率，但不告诉你选牌 —— 频率正常不代表策略正确',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '3bet 9% 可能是纯价值也可能是极化的。要判断选牌质量，需要看后续行动和摊牌信息 —— 后者是最宝贵的信息来源。',
       },
@@ -400,11 +400,11 @@ export const L5: Record<string, LessonContent> = {
         tag: 'reading',
         prompt: '在 300 手的样本上，哪些统计已经有参考价值？',
         options: [
-          '全部都可以看',
           '只有 VPIP 和 PFR，因为它们每手都在积累样本',
+          '全部都可以看',
           '一个都不能看',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           'VPIP/PFR 的机会出现率是 100%，几百手就接近可用精度。3bet%、CBet% 这类依赖特定局面的统计需要几千手。',
       },
@@ -414,10 +414,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '看到对手 3bet% 显示 11%，第一件该做的事是？',
         options: [
           '按激进对手对待',
-          '看分母 —— 如果只有 9 次机会，这个数字几乎不含信息',
           '按标准对手对待',
+          '看分母 —— 如果只有 9 次机会，这个数字几乎不含信息',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '落在合理区间的小样本数字最危险，因为人会直接采信。看分母是最有价值的一个习惯。',
       },
@@ -488,11 +488,11 @@ export const L5: Record<string, LessonContent> = {
         tag: 'reading',
         prompt: '对手在 K♠7♦2♣ 上下注 3/4 池，最合理的推论是？',
         options: [
-          '他有很强的牌',
           '他大概率不懂干燥面该小注，其余打法也可能有大量漏洞',
+          '他有很强的牌',
           '他在诈唬',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '干燥面的正确尺度是小注。用大注说明他要么不理解范围优势与坚果优势的区别，要么在用尺度表达牌力 —— 两者都是水平信号。',
       },
@@ -502,10 +502,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '「怕吓跑对手所以强牌下小注」和「想让他弃牌所以诈唬下大注」的关系是？',
         options: [
           '两个不同的错误',
-          '同一个错误的两面，而且经常同时出现在同一个人身上',
           '前者是错的，后者是对的',
+          '同一个错误的两面，而且经常同时出现在同一个人身上',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '两者都是让尺度和牌力挂钩。同时存在时，他的尺度就成了一张明牌 —— 对手照着尺度就能正确应对。',
       },
@@ -515,10 +515,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '看到对手一次超池下注，正确的处理是？',
         options: [
           '立刻据此调整策略',
-          '标记「留意这个人」，等看到模式再调整',
           '忽略',
+          '标记「留意这个人」，等看到模式再调整',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '尺度信息的价值来自模式而非单次观察。单次异常可能只是随机选择，作为标记而不是依据。',
       },
@@ -577,8 +577,8 @@ export const L5: Record<string, LessonContent> = {
         id: 'L5-07-q1',
         tag: 'reading',
         prompt: '线上时序 tells 里，信息量相对最高的是？',
-        options: ['长考后全下', '瞬间过牌或瞬间跟注', '长考后下注'],
-        answer: 1,
+        options: ['瞬间过牌或瞬间跟注', '长考后全下', '长考后下注'],
+        answer: 0,
         explain:
           '瞬间行动说明这个决定不难做，这本身排除了一大类局面。长考的原因太多 —— 尤其多桌玩家，长考信号基本失效。',
       },
@@ -587,11 +587,11 @@ export const L5: Record<string, LessonContent> = {
         tag: 'reading',
         prompt: '证据可靠性的正确排序是？',
         options: [
-          'tells > 统计 > 范围',
           '范围 > 组合数 > 统计 > 尺度模式 > tells',
+          'tells > 统计 > 范围',
           '统计 > 范围 > 组合数',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '越靠后的证据只在越靠前的无法区分时才起作用。用 tell 推翻范围和赔率的结论几乎总是错的。',
       },
@@ -665,11 +665,11 @@ export const L5: Record<string, LessonContent> = {
         tag: 'reading',
         prompt: '下面哪条是好笔记？',
         options: [
-          '这人很凶',
           '3bet 后翻牌 100% c-bet，转牌经常放弃 → 可以浮牌',
+          '这人很凶',
           '要小心他',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '好笔记必须可执行、带条件、且足够短。「很凶」无法转化成任何具体动作，等于没写。',
       },
@@ -677,8 +677,8 @@ export const L5: Record<string, LessonContent> = {
         id: 'L5-08-q2',
         tag: 'reading',
         prompt: '最有价值的笔记信息来源是？',
-        options: ['对手的聊天', '每一次摊牌', '对手的筹码量'],
-        answer: 1,
+        options: ['对手的聊天', '对手的筹码量', '每一次摊牌'],
+        answer: 2,
         explain:
           '摊牌是免费的答案公布 —— 你能看到他用什么牌走完整条线路。看完就点下一手是扑克里最浪费的习惯之一。',
       },
@@ -688,10 +688,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '为什么要给笔记标日期？',
         options: [
           '方便整理',
-          '因为玩家会进步，旧笔记可能完全反了',
           '因为规则会变',
+          '因为玩家会进步，旧笔记可能完全反了',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '认真学习的人会变。用一条两年前的笔记去针对一个已经改进的对手，比没有笔记更危险。',
       },
@@ -743,10 +743,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '「代表坚果」的真实含义是？',
         options: [
           '演技和气势',
-          '你这条线路上的范围里确实可能有坚果，这是一个范围事实',
           '下注尺度足够大',
+          '你这条线路上的范围里确实可能有坚果，这是一个范围事实',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '如果你的线路里根本不可能有坚果，诈唬就不可信。代表是范围事实，不是演技 —— 这也是为什么它对会读范围的对手才有效。',
       },
@@ -756,10 +756,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '「保护过牌范围」的具体做法是？',
         options: [
           '过牌时表情严肃',
-          '把一部分强牌放进过牌范围，让它不再是全弱',
           '减少过牌的频率',
+          '把一部分强牌放进过牌范围，让它不再是全弱',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '损失一点直接价值，换来整个过牌范围不被免费攻击。这是「平衡」最实用的形式 —— 确保每条线路都不是全强或全弱。',
       },
@@ -769,10 +769,10 @@ export const L5: Record<string, LessonContent> = {
         prompt: '面对一个不会读范围的弱对手，反向读牌的价值是？',
         options: [
           '同样重要',
-          '几乎为零，应该纯价值最大化',
           '更重要',
+          '几乎为零，应该纯价值最大化',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '他只看自己的牌，不会因为你的线路代表坚果而弃牌。对这类对手做平衡是纯浪费，会损失大量本可以拿到的价值。',
       },

@@ -61,11 +61,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: 'K♠7♦2♣ 上转牌来 8♥。对 CO（翻前加注者）意味着什么？',
         options: [
-          '空牌，可以照常二枪',
           '实际上帮到了 BB 的范围，CO 胜率下降',
+          '空牌，可以照常二枪',
           '帮到了 CO，因为它没配对',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '实测 CO 胜率从 57.2% 掉到 54.1%，BB 的两对以上组合反而更多。8 连着 BB 的 87s、98s、86s，和 CO 的高张范围无关。',
       },
@@ -73,8 +73,8 @@ export const L4: Record<string, LessonContent> = {
         id: 'L4-01-q2',
         tag: 'postflop',
         prompt: 'K♠7♦2♣ 上转牌来 Q♥，CO 的范围优势会？',
-        options: ['下降', '升高到比翻牌时还大', '基本不变'],
-        answer: 1,
+        options: ['下降', '基本不变', '升高到比翻牌时还大'],
+        answer: 2,
         explain:
           'CO 胜率升到 59.2%。Q 落进 KQ、QJ、AQ、QQ 这些 CO 常有而 BB 少有的牌里。不是 A 的高张通常是加注方的朋友。',
       },
@@ -146,11 +146,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '为什么二枪诈唬的成功率明显低于翻牌 c-bet？',
         options: [
-          '因为转牌底池更大',
           '因为对手跟注翻牌后范围已经收紧，最弱的牌都弃掉了',
+          '因为转牌底池更大',
           '因为转牌信息更多',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '每跟注一条街，范围就紧一次。翻牌能拿到 45% 弃牌率的局面，转牌可能只剩 30%，而尺度门槛没变。',
       },
@@ -158,8 +158,8 @@ export const L4: Record<string, LessonContent> = {
         id: 'L4-02-q2',
         tag: 'postflop',
         prompt: '转牌拿着中对，通常应该？',
-        options: ['下注保护', '过牌，保留摊牌价值', '下小注要薄价值'],
-        answer: 1,
+        options: ['过牌，保留摊牌价值', '下注保护', '下小注要薄价值'],
+        answer: 0,
         explain:
           '中对下注会赶走更差的、留下更强的，两头落空。它既要不到价值也不需要保护，过牌保留摊牌价值是标准处理。',
       },
@@ -233,10 +233,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '转牌尺度普遍大于翻牌，主要原因之一是？',
         options: [
           '转牌信息更多',
-          '听牌只剩一张牌可命中，需要更大的注才能让它跟得不划算',
           '转牌对手更容易弃牌',
+          '听牌只剩一张牌可命中，需要更大的注才能让它跟得不划算',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '翻牌上听牌有两条街可以命中，收费温和一点也合理。转牌只剩一张，约 19% 的命中率，尺度必须放大才能让跟注变成错误。',
       },
@@ -254,11 +254,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '下注前的实用自检是什么？',
         options: [
-          '问自己这手牌够不够强',
           '问如果被加注，我的范围里还有多少牌能继续',
+          '问自己这手牌够不够强',
           '问对手上一手输了没有',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '如果答案是「几乎没有」，说明这个尺度对这个范围来说太大了。要么缩小尺度，要么换更强的牌来打这个尺度。',
       },
@@ -316,10 +316,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '延迟 c-bet 可信度的来源是？',
         options: [
           '转牌的尺度足够大',
-          '你在翻牌确实会用一部分强牌过牌',
           '对手在翻牌过了牌',
+          '你在翻牌确实会用一部分强牌过牌',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '如果你翻牌只用垃圾过牌、强牌全下注，转牌下注就没有价值支撑，对手可以放心打你。这就是「保护过牌范围」的实际含义。',
       },
@@ -328,11 +328,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '翻牌双方都过牌，转牌的底池归属通常取决于？',
         options: [
-          '谁的牌更强',
           '谁有位置',
+          '谁的牌更强',
           '底池大小',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '双方过牌说明范围都偏弱，胜负由转牌的行动决定。有位置的一方能先看对手表态，几乎总是占优。',
       },
@@ -399,10 +399,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '浮牌的收益来源是？',
         options: [
           '手牌本身的胜率',
-          '对手 c-bet 频率高但二枪频率低之间的落差',
           '位置带来的信息',
+          '对手 c-bet 频率高但二枪频率低之间的落差',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '跟注翻牌之后，你有相当概率在转牌面对一个过牌，那时底池归你。落差越大的对手，浮牌越赚钱。',
       },
@@ -412,10 +412,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '带后门听牌的浮牌相比纯空气浮牌，好在哪？',
         options: [
           '成本更低',
-          '多了两个赢法：转牌变真听牌可半诈唬、河牌中牌摊牌获胜',
           '对手更容易弃牌',
+          '多了两个赢法：转牌变真听牌可半诈唬、河牌中牌摊牌获胜',
         ],
-        answer: 1,
+        answer: 2,
         explain: '成本完全相同，赢法从一个变成三个。这是浮牌选牌的核心标准。',
       },
       {
@@ -423,11 +423,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '发现自己经常被对手浮牌，正确的调整是？',
         options: [
-          '提高二枪频率',
           '降低翻牌 c-bet 频率，让下注范围本来就能打两条街',
+          '提高二枪频率',
           '增大翻牌尺度',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '提高二枪频率意味着用更多弱牌开第二枪，那是在错上加错。根源是翻牌下注范围太宽，收窄它才是解法。',
       },
@@ -495,8 +495,8 @@ export const L4: Record<string, LessonContent> = {
         id: 'L4-06-q1',
         tag: 'postflop',
         prompt: '三张黑桃的牌面上，持有 A♠ 对对手坚果同花的影响是？',
-        options: ['减少约四分之一', '减少约一半', '直接清零'],
-        answer: 2,
+        options: ['直接清零', '减少约四分之一', '减少约一半'],
+        answer: 0,
         explain:
           '坚果同花必须持有那张 A♠，它在你手上，对手就一个组合都没有。相比之下对全部同花只减少 26%。',
       },
@@ -506,10 +506,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '你想跟注抓诈唬，理想的手牌应该？',
         options: [
           '阻断对手的诈唬牌',
-          '不阻断对手的诈唬牌',
           '阻断对手的价值牌和诈唬牌',
+          '不阻断对手的诈唬牌',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '抓诈唬时你希望对手真的有诈唬牌。阻断了他的诈唬组合，他诈唬的可能就变小，你的跟注收益反而下降 —— 这一半最容易搞反。',
       },
@@ -518,11 +518,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: 'A♠K♦7♣4♥2♠ 上，持有一张 A 比持有一张 K 阻断效果更强，因为？',
         options: [
-          'A 比 K 大',
           '对手范围里 Ax 的组合数本来就比 Kx 多',
+          'A 比 K 大',
           'A 更容易成顺子',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '实测 A 减少 16%、K 减少 7%。阻断效果取决于你挡住的那张牌在对手范围里出现得有多频繁，与牌本身大小无关。',
       },
@@ -585,10 +585,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '同一手牌用 1/3 池是薄价值、用 2/3 池变成亏损，原因是？',
         options: [
           '大注风险更高',
-          '跟注范围随尺度扩大而变强，你从领先变成落后',
           '大注更容易被加注',
+          '跟注范围随尺度扩大而变强，你从领先变成落后',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '这不是程度差别，是符号差别。尺度决定跟注范围的强度，薄价值本来只领先一点点，经不起跟注范围收紧。',
       },
@@ -676,10 +676,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '为什么落空的同花听牌是理想的河牌诈唬牌？',
         options: [
           '因为它看起来很吓人',
-          '没有摊牌价值 + 有阻断作用 + 前面几街的下注线路合理',
           '因为它组合数多',
+          '没有摊牌价值 + 有阻断作用 + 前面几街的下注线路合理',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '三个条件同时满足。尤其是第三点：故事从翻牌就开始讲了，河牌只是最后一句，对手很难识破。',
       },
@@ -687,8 +687,8 @@ export const L4: Record<string, LessonContent> = {
         id: 'L4-08-q2',
         tag: 'postflop',
         prompt: '对手范围里有一些中等牌时，诈唬该用什么尺度？',
-        options: ['小注，成本低', '大注，要把中等牌打掉', '不诈唬'],
-        answer: 1,
+        options: ['小注，成本低', '不诈唬', '大注，要把中等牌打掉'],
+        answer: 2,
         explain:
           '中等牌面对小注一定会跟，小注在这里是纯浪费。诈唬的尺度必须大到让对手最想跟的那一档牌真的难受。',
       },
@@ -697,11 +697,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '诈唬前需要「鼓起勇气」，说明什么？',
         options: [
-          '说明这是个好诈唬',
           '说明还没做完弃牌率和范围的计算',
+          '说明这是个好诈唬',
           '说明应该改成价值下注',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '算清楚了就只是执行。需要勇气意味着你在赌，而不是在按策略行动 —— 正确做法是先识别适合诈唬的局面，再用符合条件的所有牌诈唬。',
       },
@@ -761,8 +761,8 @@ export const L4: Record<string, LessonContent> = {
         id: 'L4-09-q1',
         tag: 'postflop',
         prompt: '在纯抓诈唬的局面里，选择用哪一手牌跟注的主要依据是？',
-        options: ['牌力大小', '阻断效应', '这手牌的翻前价值'],
-        answer: 1,
+        options: ['牌力大小', '这手牌的翻前价值', '阻断效应'],
+        answer: 2,
         explain:
           '你的牌要么赢下所有诈唬、输给所有价值牌，第二对和顶对作用完全相同。既然牌力不区分结果，依据就只剩阻断效应。',
       },
@@ -771,11 +771,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '你手上的牌阻断了对手的诈唬组合，对抓诈唬的影响是？',
         options: [
-          '跟注更有价值',
           '跟注价值下降，因为他诈唬的组合变少了',
+          '跟注更有价值',
           '没有影响',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '抓诈唬时你希望对手真的在诈唬。挡住他的诈唬牌，诈唬占比就下降，可能从超过门槛掉到低于门槛。',
       },
@@ -785,10 +785,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '面对 1/3 池和面对超池，抓诈唬的标准应该？',
         options: [
           '一样，看牌力',
-          '明显不同：1/3 池只需 25% 胜率，超池需要 40%',
           '超池时更该跟',
+          '明显不同：1/3 池只需 25% 胜率，超池需要 40%',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '尺度直接决定门槛。对所有尺度用同一套标准，等于把对手下注尺度里包含的全部信息丢掉。',
       },
@@ -865,11 +865,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '你拿暗三条被河牌加注，通常应该？',
         options: [
-          '跟注，暗三条足够强',
           '通常弃牌，因为对手做这个动作的范围里几乎全是更强的牌',
+          '跟注，暗三条足够强',
           '再加注',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '「很强」在河牌是相对的。面对一个只有坚果才会做的动作，暗三条也属于要弃的牌 —— 依据是对手的频率分布，不是自己的牌力感觉。',
       },
@@ -928,11 +928,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '决定翻牌是否用某手牌过牌跟注，最实用的判断是？',
         options: [
-          '这手牌现在的胜率够不够',
           '转牌来空牌时，它还能不能面对第二次下注',
+          '这手牌现在的胜率够不够',
           '这手牌翻前值不值钱',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '如果答案是「只能弃」，那跟注只是推迟一个必然的弃牌，还多付一次钱。这就是可玩性在防守端的含义。',
       },
@@ -942,10 +942,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '面对小注和面对大注，防守的重点分别是？',
         options: [
           '都看牌力',
-          '小注重频率（要宽），大注重选牌质量（要窄）',
           '小注重选牌，大注重频率',
+          '小注重频率（要宽），大注重选牌质量（要窄）',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '小注门槛低、MDF 高，弃太多会被任意牌剥削；大注门槛高，宽度没有意义，留下的每一手都要经得起后续街。',
       },
@@ -1024,11 +1024,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '为什么下注树必须在翻牌就画出来？',
         options: [
-          '为了显得专业',
           '因为尺度由计划倒推，等到转牌再规划，尺度已经错了',
+          '为了显得专业',
           '因为翻牌信息最多',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '想三街打光筹码，翻牌尺度就要够大；想控池，翻牌就该小注或过牌。计划晚一条街，尺度就已经不可挽回。',
       },
@@ -1038,10 +1038,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '区分「信息更新」和「情绪更新」的方法是？',
         options: [
           '看自己有没有生气',
-          '看能不能说出一个与这手牌有关的具体理由',
           '看底池大小',
+          '看能不能说出一个与这手牌有关的具体理由',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '两者在牌桌上感觉很像。唯一可靠的检验是：说得出这手牌的具体依据（这张转牌改变了范围）就是信息，说不出就是情绪。',
       },
@@ -1094,11 +1094,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '三人底池的转河为什么几乎不做诈唬？',
         options: [
-          '因为多人底池抽水更高',
           '弃牌率相乘，且后期街的对手范围本来就更强、更不弃牌',
+          '因为多人底池抽水更高',
           '因为对手更容易看穿',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '两个效应叠加：弃牌概率相乘，且跟到转河的范围本来就紧。结果是诈唬成功率基本归零，而成本不变。',
       },
@@ -1107,11 +1107,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '三人底池里对手知道你不诈唬，这带来什么额外后果？',
         options: [
-          '你的价值下注更容易被弃',
           '你的价值下注可以打得更厚，因为对手会用更弱的牌来抓',
+          '你的价值下注更容易被弃',
           '没有额外后果',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '这是一个有趣的补偿：诈唬空间的损失，部分被价值空间的扩大抵消。多人底池的钱几乎全部来自价值。',
       },
@@ -1176,10 +1176,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '为什么「把空牌当成对双方都空」是最隐蔽的 leak？',
         options: [
           '因为它损失最大',
-          '因为它不会被明显地惩罚，你会一直觉得自己在正确地二枪',
           '因为它只在特定牌面出现',
+          '因为它不会被明显地惩罚，你会一直觉得自己在正确地二枪',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '其他 leak 被指出来就很明显，这一条会长期潜伏。K72 上的 8 让 CO 胜率掉 3 个点、对手强牌反超，但你在牌桌上感觉不到。',
       },
@@ -1189,10 +1189,10 @@ export const L4: Record<string, LessonContent> = {
         prompt: '如果你回顾一个 session，发现河牌薄价值下注次数是零，说明？',
         options: [
           '打得很稳健',
-          '几乎肯定漏了钱，而且河牌下注已经完全透明',
           '牌运不好',
+          '几乎肯定漏了钱，而且河牌下注已经完全透明',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '双重损失：主动放弃了本可赚的薄价值，同时自己的河牌下注变成「只有坚果」的信号，对手可以零成本正确应对。',
       },
@@ -1201,11 +1201,11 @@ export const L4: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '为什么河牌是复盘回报率最高的一条街？',
         options: [
-          '因为河牌最简单',
           '因为底池最大（错误最贵）且信息最充分（对错最容易判断）',
+          '因为河牌最简单',
           '因为河牌手数最少',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '错误最贵意味着修正的收益大，信息最充分意味着你能确切判断当时该怎么打。两个条件叠加，复盘效率最高。',
       },

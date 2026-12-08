@@ -2,15 +2,16 @@
 
 移动端网页版德州扑克教学 + 练习。纯静态、无后端、进度存本地。
 
-- 课程大纲：[docs/curriculum.md](docs/curriculum.md) —— 11 级 116 课
+- 课程大纲：[docs/curriculum.md](docs/curriculum.md) —— 核心 7 章 + 附录 A–E（原 116 课）
 - 技术架构：[docs/architecture.md](docs/architecture.md)
+- 协作规则：[CLAUDE.md](CLAUDE.md)
 
 ## 开发
 
 ```bash
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm build      # 类型检查 + 输出 dist/
+pnpm build      # 类型检查 + 内容校验 + 输出 dist/
 ```
 
 手机上调试：`pnpm dev --host`，然后用同一 WiFi 下的手机访问终端里打印的 Network 地址。
@@ -22,21 +23,21 @@ pnpm build      # 类型检查 + 输出 dist/
 
 ## 当前状态
 
-课程：11 级 116 课正文全部完成，348 道出师小测题（答错自动进错题本）。
+课程：核心 7 章 28 节（覆盖 55 课）+ 5 个选读附录（61 课），原 116 课正文全部保留；348 道出师小测题（答对 2/3 以上才算完成，答错自动进错题本）。
 
 练习（14 个）：
 
-| 练习 | 级别 | 数据来源 |
+| 练习 | 章节 | 数据来源 |
 |---|---|---|
-| 翻前范围训练器 | L1 | 范围表 `src/data/ranges.ts` |
-| 赔率闪卡 / EV 计算题 / Combo 计数 | L2 | 公式实时生成 |
-| Board Texture 分类 | L3 | 翻牌预计算 |
-| Spot Trainer（20 个局面） | L3–L4 · L8 | 翻牌 / 转牌 / 阻断预计算 |
-| 范围推断题 | L5 | 范围表 + 逐街推导 |
-| GTO 频率题 / 剥削调整题 | L6 | 公式实时生成 |
-| Push/Fold 训练 / 纳什表查表 | L7 | 单挑纳什表预计算 |
-| ICM 决策题 | L7 | `src/lib/icm.ts` 实时计算 |
-| Session 日志 | L9 | 用户记录 |
+| 翻前范围训练器 | C2 翻前 | 范围表 `src/data/ranges.ts` |
+| 赔率闪卡 / EV 计算题 / Combo 计数 | C3 数学 · C6 | 公式实时生成 |
+| Board Texture 分类 | C4 翻牌 | 翻牌预计算 |
+| Spot Trainer（20 个局面） | C4–C5 · 附录A/B | 翻牌 / 转牌 / 阻断预计算 |
+| 范围推断题 | C6 读牌 | 范围表 + 逐街推导 |
+| GTO 频率题 / 剥削调整题 | C6 · 附录C | 公式实时生成 |
+| Push/Fold 训练 / 纳什表查表 | 附录A 赛制 | 单挑纳什表预计算 |
+| ICM 决策题 | 附录A 赛制 | `src/lib/icm.ts` 实时计算 |
+| Session 日志 | C7 · 附录D | 用户记录 |
 
 其他：进度存储 + 导出/导入进度码、13×13 范围矩阵组件（按强弱度渐变着色：位置范围按最早开池位置分层，纳什表按能执行到的筹码深度）。
 

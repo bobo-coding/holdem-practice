@@ -80,16 +80,16 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-01-q1',
         tag: 'postflop',
         prompt: '9♠ 8♠ 6♦ 的花色结构和连接性是？',
-        options: ['彩虹 + 连接', '双色 + 连接', '双色 + 半连接'],
-        answer: 1,
+        options: ['双色 + 连接', '彩虹 + 连接', '双色 + 半连接'],
+        answer: 0,
         explain: '两张黑桃 = 双色面。9 到 6 跨度为 3，落在很窄的顺子窗口内，属于连接。',
       },
       {
         id: 'L3-01-q2',
         tag: 'postflop',
         prompt: '按本课打分规则，K♠ 8♥ 3♦ 属于哪一档？',
-        options: ['干燥', '中等', '湿润'],
-        answer: 0,
+        options: ['中等', '干燥', '湿润'],
+        answer: 1,
         explain:
           '彩虹（0 分）+ 断张（0 分）+ 只有一张大牌（0 分）= 0 分，干燥。对手在这个面上几乎没有听牌可以反击你。',
       },
@@ -98,11 +98,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '为什么说「湿润 ≠ 危险」？',
         options: [
-          '因为湿润面上通常没人有强牌',
           '因为湿润对双方对称，真正决定打法的是这张牌面对谁的范围更有利',
+          '因为湿润面上通常没人有强牌',
           '因为湿润面很少出现',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '你有的听牌对手也有。一看到湿润面就自动收缩，是一个稳定可被剥削的倾向 —— 对手只要在这类牌面上多下注就能持续获利。',
       },
@@ -171,11 +171,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '范围优势和坚果优势分别决定什么？',
         options: [
-          '范围优势决定尺度，坚果优势决定频率',
           '范围优势决定频率，坚果优势决定尺度',
+          '范围优势决定尺度，坚果优势决定频率',
           '两者都决定频率',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '范围整体更好 → 可以高频下注；拥有更多超强牌 → 可以用大尺度。这条映射是整个翻后策略的骨架。',
       },
@@ -184,11 +184,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '在 5♠4♦3♣ 上，CO 整体胜率 53.9% 但两对以上的组合少于 BB。应该怎么打？',
         options: [
-          '高频小注，避免把底池打大',
           '大尺度下注，利用范围优势',
           '直接过牌，把主动权交给 BB',
+          '高频小注，避免把底池打大',
         ],
-        answer: 0,
+        answer: 2,
         explain:
           '有范围优势 → 可以下注；没有坚果优势 → 不能打大。把底池打大之后，你在大底池里全是中等牌，而对手的强牌比你多。',
       },
@@ -198,10 +198,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '为什么 BB 的跟注范围在大牌面上明显弱于 CO？',
         options: [
           '因为 BB 的范围更宽',
-          '因为 BB 最强的那段牌（QQ+、AK）走了 3bet 那条线，不在跟注范围里',
           '因为 BB 位置不好',
+          '因为 BB 最强的那段牌（QQ+、AK）走了 3bet 那条线，不在跟注范围里',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '「跟注」这个动作本身排除了最强的一段。范围更宽是结果，上限被削才是原因 —— 而这个削顶效应在大牌面上体现得最明显。',
       },
@@ -264,10 +264,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '在 K♠ 7♦ 2♣ 上作为翻前加注者，通常的策略是？',
         options: [
           '只用强牌下注，弱牌过牌',
-          '几乎全范围下 1/3 池',
           '过牌，等对手先行动',
+          '几乎全范围下 1/3 池',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '干燥面 + 明显范围优势 + 对手几乎无法加注 = 高频小注的最佳场景。挑牌下注反而会让你的下注变得可读。',
       },
@@ -289,11 +289,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: 'c-bet 判断框架的第一个问题应该是？',
         options: [
-          '我这手牌够不够强',
           '这张牌面对谁的范围更有利',
+          '我这手牌够不够强',
           '对手会不会弃牌',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '范围问题在前，手牌问题在后。顺序颠倒是业余和职业最明显的分界 —— 先确定这个牌面该用什么频率和尺度，再确定这手牌属不属于该下注的那一档。',
       },
@@ -354,11 +354,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '干燥面上用满池下注的主要问题是什么？',
         options: [
-          '风险太大',
           '会把所有比你差的牌赶走，留下的都是能打你的牌',
+          '风险太大',
           '暴露牌力',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '干燥面上对手要么有牌要么没有。大注让所有没牌的直接放弃，你既拿不到价值，诈唬成本还翻了三倍。',
       },
@@ -366,8 +366,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-04-q2',
         tag: 'postflop',
         prompt: '决定下注尺度的第一条硬约束是？',
-        options: ['对手的弃牌倾向', '我有没有坚果优势', '底池当前大小'],
-        answer: 1,
+        options: ['对手的弃牌倾向', '底池当前大小', '我有没有坚果优势'],
+        answer: 2,
         explain:
           '没有坚果优势就不能打大 —— 否则你会在大底池里全是中等牌，而对手的强牌比你多。这是硬约束，其他因素都在它之后。',
       },
@@ -375,8 +375,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-04-q3',
         tag: 'postflop',
         prompt: '在同一个牌面上，你的价值牌和诈唬牌应该用？',
-        options: ['价值牌大注、诈唬小注', '同一个尺度', '随机变化的尺度'],
-        answer: 1,
+        options: ['价值牌大注、诈唬小注', '随机变化的尺度', '同一个尺度'],
+        answer: 2,
         explain:
           '尺度一旦和牌力挂钩，就成了免费信息。同场景统一尺度是 L1-04 那条纪律在翻后的延伸，也是最容易被忽略的基本功。',
       },
@@ -445,8 +445,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-05-q2',
         tag: 'postflop',
         prompt: '无位置时价值最高的一个动作是？',
-        options: ['持续下注', '过牌加注', '慢打'],
-        answer: 1,
+        options: ['持续下注', '慢打', '过牌加注'],
+        answer: 2,
         explain:
           '过牌加注是无位置一方唯一能夺回主动权的动作。它同时利用了对手「被过牌就会下注」的倾向，把位置劣势部分转化成信息优势。',
       },
@@ -455,11 +455,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '为什么配对面上位置价值特别高？',
         options: [
-          '因为配对面听牌多',
           '因为双方都难有强牌，底池归谁主要看谁更敢下注，而有位置的一方判断成本更低',
+          '因为配对面听牌多',
           '因为配对面底池更大',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '强牌稀少的牌面，胜负由主动权和信息决定。有位置的一方可以先看对手表态再决定，这个优势在配对面上被放大。',
       },
@@ -522,8 +522,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-06-q1',
         tag: 'postflop',
         prompt: '面对 1/3 池的 c-bet，相比面对 2/3 池，你应该？',
-        options: ['防守范围更窄', '防守范围明显更宽', '差不多'],
-        answer: 1,
+        options: ['防守范围更窄', '差不多', '防守范围明显更宽'],
+        answer: 2,
         explain:
           '小注只需要 25% 胜率，MDF 高达 75%。对小注防守不足是最普遍的漏洞之一，也正是对手敢用全范围小注的原因。',
       },
@@ -531,8 +531,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-06-q2',
         tag: 'postflop',
         prompt: '翻牌拿到顶对面对 c-bet，通常最好的动作是？',
-        options: ['加注建立底池', '跟注', '弃牌'],
-        answer: 1,
+        options: ['加注建立底池', '弃牌', '跟注'],
+        answer: 2,
         explain:
           '加注会赶走所有更差的牌，只留下更强的继续。顶对够强到能继续，但不够强到能打大底池 —— 跟注让对手继续用更差的牌投钱。',
       },
@@ -542,10 +542,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '「可玩性」这个依据指的是什么？',
         options: [
           '这手牌好不好看',
-          '跟注之后在转牌和河牌上还能不能打得下去',
           '这手牌的翻前价值',
+          '跟注之后在转牌和河牌上还能不能打得下去',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '有些牌胜率够门槛，但中了不敢打、没中只能弃，在后面两条街上无事可做。这类牌的实际价值低于胜率显示的水平。',
       },
@@ -600,10 +600,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '半诈唬的两个收益来源是？',
         options: [
           '弃牌权益 + 位置优势',
-          '弃牌权益 + 摊牌权益',
           '摊牌权益 + 隐含赔率',
+          '弃牌权益 + 摊牌权益',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '对手弃牌你直接赢，对手跟注你还有成牌机会。两个钱包同时打开，所以半诈唬需要的弃牌率低于纯诈唬。',
       },
@@ -690,11 +690,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '在湿润牌面上拿到强牌，慢打的主要问题是？',
         options: [
-          '会暴露牌力',
           '给了对手免费的听牌机会，一旦反超损失远大于多赚的价值',
+          '会暴露牌力',
           '底池会太小',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '湿润面上免费牌的代价极高。你省下的是一条街的价值，赔上的可能是整手牌 —— 这笔账几乎从不划算。',
       },
@@ -703,11 +703,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '慢打的默认态度应该是？',
         options: [
-          '强牌默认慢打，引诱对手',
           '默认下注，慢打需要具体理由',
+          '强牌默认慢打，引诱对手',
           '看心情',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '慢打放弃了一条街的价值、给了免费牌、还可能让付钱的牌变成不付钱的牌。它有成本，所以需要理由，不能作为默认选项。',
       },
@@ -769,10 +769,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '多人底池里唯一变好的是什么？',
         options: [
           '诈唬成功率',
-          '追听牌的底池赔率和隐含赔率',
           '顶对的价值',
+          '追听牌的底池赔率和隐含赔率',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '底池更大，追听牌更划算。所以多人底池的正确姿态是靠成牌和强听牌被动地打价值，而不是主动施压。',
       },
@@ -782,10 +782,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '多人底池里为什么「第二好的牌」特别危险？',
         options: [
           '因为底池更大',
-          '因为对手更多，有人拿着更好那副牌的概率显著上升',
           '因为多人底池抽水更高',
+          '因为对手更多，有人拿着更好那副牌的概率显著上升',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '非坚果的同花、下端顺在三人底池里被击败的概率远高于单挑。追听牌优先追坚果听牌，中了非坚果要主动控池。',
       },
@@ -844,8 +844,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-10-q1',
         tag: 'postflop',
         prompt: '过牌加注范围里不该出现的是？',
-        options: ['两对', '强听牌', '中等牌力的牌'],
-        answer: 2,
+        options: ['两对', '中等牌力的牌', '强听牌'],
+        answer: 1,
         explain:
           '中等牌既不需要保护，加注后又只会被更强的牌跟注 —— 和「用顶对加注」是同一个错误。它们该走过牌跟注那条线。',
       },
@@ -855,10 +855,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '过牌加注为什么是无位置一方的核心武器？',
         options: [
           '因为它能赢更大的底池',
-          '因为它同时解决了「先行动」和「过牌后要面对下注」两个劣势',
           '因为无位置时不能下注',
+          '因为它同时解决了「先行动」和「过牌后要面对下注」两个劣势',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '它把先行动的劣势转化成「让对手先投钱」，把被动的过牌转化成主动进攻，是无位置唯一能夺回主动权的动作。',
       },
@@ -944,11 +944,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '转牌完成了一个明显的听牌而你没中，应该？',
         options: [
-          '继续按原计划下注',
           '降级计划，考虑过牌控池',
+          '继续按原计划下注',
           '加大尺度施压',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '对手的范围因为这张牌变强了，你的相对牌力下降。计划必须随牌面更新，否则就是在往一个已经对自己不利的底池里继续投钱。',
       },
@@ -1001,8 +1001,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-12-q1',
         tag: 'postflop',
         prompt: '你拿 A♠A♥，牌面 K♦ 7♣ 2♥。下注的主要理由是？',
-        options: ['保护', '价值', '诈唬'],
-        answer: 1,
+        options: ['价值', '保护', '诈唬'],
+        answer: 0,
         explain:
           '干燥面上对手几乎没有 outs，保护是伪命题。下注的理由是让 Kx 和口袋对跟注 —— 这决定了你该用小尺度而不是大尺度。',
       },
@@ -1011,11 +1011,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '需要保护的三个条件不包括？',
         options: [
+          '底池已经足够大',
           '你现在领先',
           '对手有相当数量的 outs',
-          '底池已经足够大',
         ],
-        answer: 2,
+        answer: 0,
         explain:
           '三个条件是：你领先、对手有 outs、你的下注真的能让他弃牌。底池大小与是否需要保护无关。',
       },
@@ -1081,10 +1081,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: '估算对手弃牌率的正确起点是？',
         options: [
           '对手的表情和下注速度',
-          '数对手当前范围里能继续和要弃牌的组合',
           '对手的整体激进度统计',
+          '数对手当前范围里能继续和要弃牌的组合',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '组合计数是基准，行为信号和统计是对基准的修正。顺序反过来，你会不断为想做的诈唬找到理由。',
       },
@@ -1092,8 +1092,8 @@ export const L3: Record<string, LessonContent> = {
         id: 'L3-13-q2',
         tag: 'reading',
         prompt: '对手每跟注一条街，他的弃牌率会？',
-        options: ['上升', '下降', '不变'],
-        answer: 1,
+        options: ['上升', '不变', '下降'],
+        answer: 2,
         explain:
           '每跟注一次，范围就收紧一次，弃牌率就更低。这就是为什么三枪诈唬需要一个真正让对手范围崩溃的河牌，而不是勇气。',
       },
@@ -1103,10 +1103,10 @@ export const L3: Record<string, LessonContent> = {
         prompt: 'K♠7♦2♣ 上 c-bet 被跟注，转牌 3♥ 做 2/3 池纯诈唬，问题在哪？',
         options: [
           '尺度太小',
-          '对手跟注翻牌后的范围已经很紧，弃牌率达不到 40%',
           '应该用更大的尺度',
+          '对手跟注翻牌后的范围已经很紧，弃牌率达不到 40%',
         ],
-        answer: 1,
+        answer: 2,
         explain:
           '他的范围里 Kx、口袋对、三条都会继续，落空的高张大多在翻牌就弃了。弃牌率达不到门槛，这个诈唬就是亏损的。',
       },
@@ -1178,11 +1178,11 @@ export const L3: Record<string, LessonContent> = {
         tag: 'postflop',
         prompt: '为什么翻牌的错误比翻前的错误更贵？',
         options: [
-          '因为翻牌底池更大',
           '因为翻牌的错误会让你在转牌和河牌继续犯错，成本以底池倍数放大',
+          '因为翻牌底池更大',
           '因为翻牌信息更少',
         ],
-        answer: 1,
+        answer: 0,
         explain:
           '翻牌定下了整手牌的路线。路线错了，后面每一条街的决定都建立在错误的前提上，损失会被逐街放大。',
       },

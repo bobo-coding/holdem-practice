@@ -1,12 +1,46 @@
-import { LEVELS, TOTAL_LESSONS } from '../data/curriculum'
-import { hasContent } from '../content/lessons'
-import { load } from '../lib/storage'
+import {
+  APPENDIX_CHAPTERS,
+  CORE_CHAPTERS,
+  CORE_LESSON_COUNT,
+  CORE_LESSON_IDS,
+  lessonsOfUnit,
+  type Chapter,
+} from '../data/chapters'
+import { TOTAL_LESSONS } from '../data/curriculum'
+import { load, type Progress } from '../lib/storage'
 import { navigate } from '../lib/router'
+
+function ChapterCard({ c, p }: { c: Chapter; p: Progress }) {
+  const done = c.units.filter((u) => p.lessons[u.primary]?.done).length
+  const total = c.units.length
+  const lessons = c.units.flatMap(lessonsOfUnit).length
+  return (
+    <div class="card tap" onClick={() => navigate(`/level/${c.id}`)}>
+      <div class="row">
+        <b>
+          {c.id} · {c.title}
+        </b>
+        <span class={`tag${done === total ? ' on' : ''}`}>
+          {done}/{total} 节
+        </span>
+      </div>
+      <div class="muted">
+        {c.blurb}
+        {c.track === 'core' && lessons > total ? `（含 ${lessons} 课）` : ''}
+      </div>
+      <div class="bar">
+        <i style={`width:${(done / total) * 100}%`} />
+      </div>
+    </div>
+  )
+}
 
 export function Home() {
   const p = load()
-  const doneCount = Object.values(p.lessons).filter((x) => x.done).length
-  const ready = LEVELS.flatMap((l) => l.lessons).filter((l) => hasContent(l.id)).length
+  const coreDone = CORE_LESSON_IDS.filter((id) => p.lessons[id]?.done).length
+  const coreUnits = CORE_CHAPTERS.reduce((n, c) => n + c.units.length, 0)
+  const appendixIds = APPENDIX_CHAPTERS.flatMap((c) => c.units.flatMap(lessonsOfUnit))
+  const appendixDone = appendixIds.filter((id) => p.lessons[id]?.done).length
 
   return (
     <>
@@ -16,16 +50,16 @@ export function Home() {
 
       <div class="card">
         <div class="row">
-          <b>总进度</b>
+          <b>核心进度</b>
           <span class="muted">
-            {doneCount} / {TOTAL_LESSONS} 课
+            {coreDone} / {CORE_LESSON_COUNT} 课
           </span>
         </div>
         <div class="bar">
-          <i style={`width:${(doneCount / TOTAL_LESSONS) * 100}%`} />
+          <i style={`width:${(coreDone / CORE_LESSON_COUNT) * 100}%`} />
         </div>
         <div class="muted" style="margin-top:10px">
-          课程大纲已完整规划 11 级 {TOTAL_LESSONS} 课，正文已上线 {ready} 课，其余陆续补齐。
+          核心 {CORE_CHAPTERS.length} 章 {coreUnits} 节，打完即覆盖业余玩家 80% 的决策；附录选读。
         </div>
       </div>
 
@@ -37,31 +71,24 @@ export function Home() {
         <div class="muted">随机位置 + 随机手牌，判断开池或弃牌。出题偏向边界手牌。</div>
       </div>
 
-      {LEVELS.map((level) => {
-        const done = level.lessons.filter((l) => p.lessons[l.id]?.done).length
-        const avail = level.lessons.filter((l) => hasContent(l.id)).length
-        return (
-          <div key={level.id} class="card tap" onClick={() => navigate(`/level/${level.id}`)}>
-            <div class="row">
-              <b>
-                {level.id} · {level.name}
-              </b>
-              <span class="tag">
-                {done}/{level.lessons.length}
-              </span>
-            </div>
-            <div class="muted">出师标准：{level.gate}</div>
-            <div class="bar">
-              <i style={`width:${(done / level.lessons.length) * 100}%`} />
-            </div>
-            {avail === 0 && (
-              <div class="muted" style="margin-top:8px">
-                正文编写中
-              </div>
-            )}
-          </div>
-        )
-      })}
+      {CORE_CHAPTERS.map((c) => (
+        <ChapterCard key={c.id} c={c} p={p} />
+      ))}
+
+      <details class="appendix">
+        <summary>
+          <span>附录 · 选读（A–E）</span>
+          <span class="muted">
+            {appendixDone} / {appendixIds.length} 课
+          </span>
+        </summary>
+        <div class="muted" style="margin:4px 2px 12px">
+          赛制专项、进阶专题、GTO、心态与工具。不计入核心进度，按需阅读。全部 {TOTAL_LESSONS} 课正文均保留。
+        </div>
+        {APPENDIX_CHAPTERS.map((c) => (
+          <ChapterCard key={c.id} c={c} p={p} />
+        ))}
+      </details>
     </>
   )
 }
